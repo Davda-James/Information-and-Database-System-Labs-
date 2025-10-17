@@ -1,0 +1,79 @@
+Q1. Consider the following tables: 
+
+Employee (emp_id, name, age, department_id) 
+Department (department_id, department_name, manager_id) 
+
+Write a relational algebra expression to find the name and age of all employees who work in the department managed by John.
+
+Ans. john_emp_id = σ_name = John (Employee)
+     T = π_dept_id (John_emp_id ⨝ (cond: e.emp_id=d.manager_id) Department)
+     R = π_name,age(Employee ⨝ T)
+
+
+Q2. Consider the following tables: 
+
+Customer (cust_id, name, city, state) 
+Order (order_id, cust_id, date, amount) 
+Write a relational algebra expression to find the name and city of all customers who have placed an order.
+
+Ans. π_name,city(Customer⨝Order)
+
+
+
+Q3. Q.3 Consider the following tables: 
+
+Student (student_id, name, major) 
+Course (course_id, name, credits)
+Enrollment (student_id, course_id, grade) 
+
+Write a relational algebra expression to find the name and major of all students who have taken a course worth more than 3 credits and received a grade of A.
+
+Ans.π_name,major(((σ_grade=A(Enrollment)) ⨝ (σ_credits>3 (Course))) ⨝ Student))
+
+
+Q.4 Consider the following tables: 
+
+Author (author_id, name)
+Book (book_id, title, author_id) 
+Publisher (publisher_id, name) 
+Publication (book_id, publisher_id, year) 
+
+Write a relational algebra expression to find the titles of all books published by publishers whose name contains the word "Penguin". 
+
+Ans. π_title (Book ⨝ (σ_name LIKE '%Penguin%' (Publisher) ⨝ Publication))
+
+
+Q.5 Consider the following tables: 
+
+Product (product_id, name, price)
+Order (order_id, date, customer_id)
+OrderItem (order_id, product_id, quantity)
+
+Write a relational algebra expression to find the total amount spent by each customer on each produc
+
+Ans. Total_Cost := π_order_id, customer_id, product_id, (quantity * price → total_amount) (OrderItem ⨝ Product ⨝ Order)
+
+Customer_Product_Spend := π_customer_id, product_id, SUM(total_amount) (Total_Cost)  
+
+Optimized :π_customer_id, product_id, SUM(quantity * price → total_amount) (Order ⨝ OrderItem ⨝ Product)
+
+why : Performs the join first (Order ⨝ OrderItem ⨝ Product) → Ensures customer, order, and product details are together.
+Calculates quantity * price inline instead of creating an intermediate table (Total_Cost).
+Groups and sums in a single step (SUM(quantity * price → total_amount)), reducing redundant operations.
+Projects only required attributes (π_customer_id, product_id, SUM(total_amount)) for efficiency.
+
+
+Q6 Get yourself familiar with mySQL workbench based on slides 18-19 in L10
+Does mySQL workbench allow for redundant tuples in a relation table?
+Check the average functional operator and see what it does for null values.
+
+Ans. In MySQL, tables are allowed to contain redundant tuples unless constraints are applied 
+to enforce uniqueness. To prevent duplicate entries, you can define a PRIMARY KEY or a 
+UNIQUE constraint on the relevant columns. MySQL Workbench, as a graphical interface for MySQL, 
+allows you to design tables with these constraints to ensure data integrity.
+
+The AVG() function  calculates the average of non-NULL values in a specified column. 
+NULL values are ignored during this computation. If all values are NULL or if there are no matching rows, AVG() returns NULL. 
+For example, if a column contains the values (10, 20, NULL, 30), AVG() will compute the average as (10 + 20 + 30) / 3 = 20,
+excluding the NULL value from the calculation.
+
